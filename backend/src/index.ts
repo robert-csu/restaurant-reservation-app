@@ -1,11 +1,13 @@
 import type { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
 import {error} from "./lib/response";
+import {getProfile} from "./routes/profile";
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     try{
         const route = `${event.httpMethod} ${event.resource}`;
         switch(route){
             case "GET /profile":
+                return await getProfile(event);
             case "PUT /profile":
             case "GET /recommendations":
             case "GET /restaurants/{placeId}":
