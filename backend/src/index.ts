@@ -1,6 +1,6 @@
 import type { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
 import {error} from "./lib/response";
-import {getProfile} from "./routes/profile";
+import {getProfile, putProfile} from "./routes/profile";
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     try{
@@ -9,6 +9,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
             case "GET /profile":
                 return await getProfile(event);
             case "PUT /profile":
+                return await putProfile(event);
             case "GET /recommendations":
             case "GET /restaurants/{placeId}":
             case "GET /saved":

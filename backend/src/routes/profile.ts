@@ -1,8 +1,9 @@
 import type {APIGatewayProxyEvent, APIGatewayProxyResult} from "aws-lambda";
-import {GetCommand} from "@aws-sdk/lib-dynamodb";
+import {GetCommand, PutCommand} from "@aws-sdk/lib-dynamodb";
 import {db, PROFILES_TABLE} from "../lib/db";
 import {getConsumerId} from "../lib/auth";
-import {json} from "../lib/response";
+import {json, error} from "../lib/response";
+import { randomUUID } from "node:crypto";
 import { DIETARY_RESTRICTIONS, isCuisine, isDietaryRestriction } from "../lib/preferences";
 
 export interface Profile {
@@ -131,4 +132,43 @@ export function validateProfile(body: Record<string, unknown>): ValidationResult
             dietaryRestrictions: [...new Set(dietaryRestrictions as string[])],
         },
     };
+}
+
+export async function putProfile(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
+    const consumerId = getConsumerId(event);
+
+    let body: unknown;
+    try{
+        body = JSON.parse(event.body ?? "");
+    }
+    catch{
+        return error(400, "Request body must be valid JSON");
+    }
+    if(typeof body !== "object" || body === null || Array.isArray(body)) {
+        return error(400, "Request body must be a JSON Object");
+    }
+
+    const result = validateProfile(body as Record<string, unknown>);
+    if(!result.ok) {
+        return error(400, "Please fix highlighted fields.", result.fields);
+    }
+
+    const existing = await db.send(new GetCommand({
+        TableName: PROFILES_TABLE,
+        Key: {consumerId},
+        ProjectionExpression: "profileId",
+    }));
+
+    const profile: Profile = {
+        ...result.value,
+        profileId: (existing.Item?.profileId as string | undefined) ?? randomUUID(),
+        lastUpdated: new Date().toISOString(),
+    };
+
+    await db.send(new PutCommand({
+        TableName: PROFILES_TABLE,
+        Item: {consumerId, ...profile},
+    }));
+
+    return json(200, profile);
 }
