@@ -1,13 +1,6 @@
 import {DynamoDBClient} from "@aws-sdk/client-dynamodb";
 import {DynamoDBDocumentClient} from "@aws-sdk/lib-dynamodb";
-
-function requireEnv(name: string): string {
-    const value  = process.env[name];
-    if(!value) {
-        throw new Error(`Missing environment variable: ${name}`);
-    }
-    return value;
-}
+import {requireEnv} from "../lib/env";
 
 export const PROFILES_TABLE = requireEnv("PROFILES_TABLE");
 export const SAVED_TABLE = requireEnv("SAVED_TABLE");

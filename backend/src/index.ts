@@ -1,7 +1,9 @@
 import type { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
-import {error} from "./lib/response";
+import {json, error} from "./lib/response";
 import {getProfile, putProfile} from "./routes/profile";
 import {getSaved, putSaved, deleteSaved} from "./routes/saved";
+import {GoogleUnavailableError} from "./lib/google";
+import {getRestaurant} from "../src/routes/restaurants";
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     try{
@@ -11,22 +13,30 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
                 return await getProfile(event);
             case "PUT /profile":
                 return await putProfile(event);
-            case "GET /recommendations":
-            case "GET /restaurants/{placeId}":
             case "GET /saved":
                 return await getSaved(event);
             case "PUT /saved/{placeId}":
                 return await putSaved(event);
             case "DELETE /saved/{placeId}":
                 return await deleteSaved(event);
+            case "GET /restaurants/{placeId}":
+                return await getRestaurant(event);
             case "DELETE /account":
                 return error(501, "Not implemented yet.");
+            case "GET /recommendations":
             default:
                 return error(404, "Route not found.");
         }
     }
     catch (err){
+        if(err instanceof GoogleUnavailableError) {
+            console.error("Google unavailable:", err.message);
+            return json(503, {
+                code: "GOOGLE_UNAVAILABLE",
+                message: "Restaurant information is temporarily unavailable. Please try again later."
+            });
+        }
         console.error("Unhandled error:", err);
-        return error(500, "Internal server error.");
+        return error(500, "Something went wrong. Please try again later.");
     }
 }
