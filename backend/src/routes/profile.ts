@@ -134,6 +134,7 @@ export function validateProfile(body: Record<string, unknown>): ValidationResult
     };
 }
 
+// PUT /profile
 export async function putProfile(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     const consumerId = getConsumerId(event);
 
