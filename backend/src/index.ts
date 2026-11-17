@@ -1,10 +1,11 @@
-import type { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
+import type {APIGatewayProxyEvent, APIGatewayProxyResult} from "aws-lambda";
 import {json, error} from "./lib/response";
 import {getProfile, putProfile} from "./routes/profile";
 import {getSaved, putSaved, deleteSaved} from "./routes/saved";
 import {GoogleUnavailableError} from "./lib/google";
 import {getRestaurant} from "../src/routes/restaurants";
 import {deleteAccount} from "./routes/account";
+import {getRecommendations} from "./routes/recommendations"
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     try{
@@ -25,6 +26,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
             case "DELETE /account":
                 return await deleteAccount(event);
             case "GET /recommendations":
+                return await getRecommendations(event);
             default:
                 return error(404, "Route not found.");
         }
