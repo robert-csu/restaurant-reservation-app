@@ -4,6 +4,7 @@ import {getProfile, putProfile} from "./routes/profile";
 import {getSaved, putSaved, deleteSaved} from "./routes/saved";
 import {GoogleUnavailableError} from "./lib/google";
 import {getRestaurant} from "../src/routes/restaurants";
+import {deleteAccount} from "./routes/account";
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
     try{
@@ -22,7 +23,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
             case "GET /restaurants/{placeId}":
                 return await getRestaurant(event);
             case "DELETE /account":
-                return error(501, "Not implemented yet.");
+                return await deleteAccount(event);
             case "GET /recommendations":
             default:
                 return error(404, "Route not found.");
