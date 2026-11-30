@@ -4,7 +4,7 @@ import {db, SAVED_TABLE} from "../lib/db";
 import {getConsumerId} from "../lib/auth";
 import {isPlaceId} from "../lib/placeId";
 import {json, error} from "../lib/response";
-import {googleFetch, toRestaurant, DETAILS_FIELD_MASK, GoogleUnavailableError} from "../lib/google";
+import {googleFetch, toRestaurant, attachPhotos, DETAILS_FIELD_MASK, GoogleUnavailableError} from "../lib/google";
 
 const PLACES_URL = "https://places.googleapis.com/v1/places";
 
@@ -12,7 +12,7 @@ export const ALLERGY_NOTICE = "This app cannot guarantee the absence of allergen
 
 async function fetchDetails(placeId: string): Promise<unknown | null> {
     try{
-        return await googleFetch(`${PLACES_URL}/${encodeURIComponent(placeId)}`, {method: "GET", fieldMask: DETAILS_FIELD_MASK});
+        return await googleFetch(`${PLACES_URL}/${encodeURIComponent(placeId)}`, {method: "GET", fieldMask: DETAILS_FIELD_MASK, usage: "details"});
     }
     catch(err) {
         if(err instanceof GoogleUnavailableError && err.status === 400) {
@@ -49,6 +49,8 @@ export async function getRestaurant(event: APIGatewayProxyEvent): Promise<APIGat
             message: "We couldn't find that restaurant.",
         });
     }
+
+    await attachPhotos([restaurant], 1200);
 
     return json(200, {
         restaurant,
