@@ -5,6 +5,8 @@ import { Splash } from "./components/Splash";
 import { Discover } from "./pages/Discover";
 import { Placeholder } from "./pages/Placeholder";
 import { PreferencesPage } from "./pages/PreferencesPage";
+import { FavoritesPage } from "./pages/FavoritesPage";
+import { SavedProvider } from "./components/SavedProvider";
 import { useHashView } from "./lib/useHashView";
 
 interface Props {
@@ -19,6 +21,7 @@ export function AppShell({ email, onSignOut }: Props) {
   const [booting, setBooting] = useState(view === "discover");
 
   return (
+    <SavedProvider>
     <div className="shell">
       {booting && <Splash />}
 
@@ -32,11 +35,14 @@ export function AppShell({ email, onSignOut }: Props) {
 
       {view === "discover" ? (
         <Discover onReady={() => setBooting(false)} onSetUpProfile={() => go("preferences")} />
+      ) : view === "favorites" ? (
+        <FavoritesPage onBack={() => go("discover")} />
       ) : view === "preferences" ? (
         <PreferencesPage onDone={() => go("discover")} />
       ) : (
         <Placeholder view={view} onBack={() => go("discover")} />
       )}
     </div>
+    </SavedProvider>
   );
 }

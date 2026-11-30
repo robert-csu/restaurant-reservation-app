@@ -5,6 +5,8 @@ import { cuisineLabel, dietaryTags, priceLabel } from "../lib/options";
 import { Photo } from "../components/RestaurantCard";
 import { RestaurantMap } from "../components/RestaurantMap";
 import { rememberPhoto } from "../lib/photoCache";
+import { rememberPlaces } from "../lib/placeCache";
+import { SaveButtons } from "../components/SaveButtons";
 
 interface Props {
   placeId: string;
@@ -12,6 +14,7 @@ interface Props {
   known: Restaurant | null;
   matchScore: number | null;
   onBack: () => void;
+  backLabel?: string;
 }
 
 function reservationText(reservable: boolean | null): string {
@@ -21,7 +24,7 @@ function reservationText(reservable: boolean | null): string {
 }
 
 // One restaurant's page (UC-06 View Details, UC-07 Book). Data is always fresh from Google, never stored.
-export function RestaurantPage({ placeId, known, matchScore, onBack }: Props) {
+export function RestaurantPage({ placeId, known, matchScore, onBack, backLabel = "← Back to picks" }: Props) {
   const [fetched, setFetched] = useState<Restaurant | null>(null);
   const [error, setError] = useState("");
 
@@ -36,6 +39,7 @@ export function RestaurantPage({ placeId, known, matchScore, onBack }: Props) {
       .then((res) => {
         if (cancelled) return;
         rememberPhoto(res.restaurant);
+        rememberPlaces([res.restaurant]);
         setFetched(res.restaurant);
       })
       .catch((err) => {
@@ -55,7 +59,7 @@ export function RestaurantPage({ placeId, known, matchScore, onBack }: Props) {
 
   const back = (
     <button type="button" className="back" onClick={onBack}>
-      ← Back to picks
+      {backLabel}
     </button>
   );
 
@@ -113,6 +117,8 @@ export function RestaurantPage({ placeId, known, matchScore, onBack }: Props) {
               </a>
             )}
           </div>
+
+          <SaveButtons r={r} variant="full" />
 
           <dl className="facts">
             {r.rating !== null && (

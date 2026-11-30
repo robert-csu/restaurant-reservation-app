@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { apiFetch, ApiError } from "../lib/api";
 import { applyPhotoCache, knownPhotoIds } from "../lib/photoCache";
+import { rememberPlaces } from "../lib/placeCache";
+import { useSaved } from "../lib/saved";
 import { getBrowserLocation } from "../lib/location";
 import type { Bounds, Profile, Recommendation, RecommendationsResponse, SearchOverrides } from "../lib/types";
 import { RestaurantCard, SkeletonCard } from "../components/RestaurantCard";
@@ -93,6 +95,7 @@ export function Discover({ onReady, onSetUpProfile }: Props) {
   const [searchNo, setSearchNo] = useState(0);
   // The filters of the last search, reused when the map searches a new area.
   const lastQuery = useRef<SearchOverrides>({});
+  const { statusOf } = useSaved();
 
   // Each request gets a number; answers to older requests are ignored.
   const requestNo = useRef(0);
@@ -115,6 +118,7 @@ export function Discover({ onReady, onSetUpProfile }: Props) {
     try {
       const next = applyPhotoCache(await apiFetch<RecommendationsResponse>(`/recommendations${toQuery(overrides)}`));
       if (myNo !== requestNo.current) return;
+      rememberPlaces([...next.withReservation, ...next.withoutReservation].map((rec) => rec.restaurant));
       lastQuery.current = overrides;
       setData(next);
       setSearchNo((n) => n + 1);
@@ -186,6 +190,7 @@ export function Discover({ onReady, onSetUpProfile }: Props) {
       const found = applyPhotoCache(
         await apiFetch<RecommendationsResponse>(`/recommendations${toQuery({ cuisine, budgetLevel, ...bounds })}`),
       );
+      rememberPlaces([...found.withReservation, ...found.withoutReservation].map((rec) => rec.restaurant));
       setData((prev) => (prev ? mergeResults(prev, found) : found));
     } catch (err) {
       console.error("Area search failed:", err instanceof ApiError ? err.message : err);
@@ -214,10 +219,15 @@ export function Discover({ onReady, onSetUpProfile }: Props) {
   }
 
   const showMatch = !!profile;
-  const recs: Recommendation[] = data ? [...data.withReservation, ...data.withoutReservation] : [];
+  // A place hidden on this page disappears right away (the API leaves it out of later searches).
+  const notHidden = (rec: Recommendation) => statusOf(rec.restaurant.placeId) !== "HIDDEN";
+  const withReservation = data ? data.withReservation.filter(notHidden) : [];
+  const withoutReservation = data ? data.withoutReservation.filter(notHidden) : [];
+  const recs: Recommendation[] = [...withReservation, ...withoutReservation];
+  const allRecs: Recommendation[] = data ? [...data.withReservation, ...data.withoutReservation] : [];
 
   if (openId) {
-    const rec = recs.find((x) => x.restaurant.placeId === openId) ?? null;
+    const rec = allRecs.find((x) => x.restaurant.placeId === openId) ?? null;
     return (
       <RestaurantPage
         placeId={openId}
@@ -307,8 +317,8 @@ export function Discover({ onReady, onSetUpProfile }: Props) {
 
       {status.kind === "ready" && data && recs.length > 0 && view === "cards" && (
         <>
-          <Group kind="book" recs={data.withReservation} showMatch={showMatch} onOpen={openPlace} />
-          <Group kind="walk" recs={data.withoutReservation} showMatch={showMatch} onOpen={openPlace} />
+          <Group kind="book" recs={withReservation} showMatch={showMatch} onOpen={openPlace} />
+          <Group kind="walk" recs={withoutReservation} showMatch={showMatch} onOpen={openPlace} />
           <p className="attribution">Restaurant information from Google Maps</p>
         </>
       )}

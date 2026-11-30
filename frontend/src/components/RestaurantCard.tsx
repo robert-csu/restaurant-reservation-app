@@ -3,6 +3,7 @@ import type { Recommendation, Restaurant } from "../lib/types";
 import { forgetPhoto } from "../lib/photoCache";
 import { dietaryTags, metaLine, placeHref } from "../lib/options";
 import { Logo } from "./Logo";
+import { SaveButtons } from "./SaveButtons";
 
 // Restaurant photo, or a quiet cloche when Google has none (or the link has expired).
 export function Photo({ r, className }: { r: Restaurant; className: string }) {
@@ -42,7 +43,7 @@ export function RestaurantCard({ rec, showMatch, onOpen }: Props) {
   const line3 = [r.neighborhood, veg].filter(Boolean).join(" · ");
 
   return (
-    <li>
+    <li className="card-wrap">
       <a
         className="card"
         href={placeHref(r.placeId)}
@@ -61,6 +62,8 @@ export function RestaurantCard({ rec, showMatch, onOpen }: Props) {
           {line3 && <span className="card-line3">{line3}</span>}
         </span>
       </a>
+      {/* Outside the link: a button can't sit inside an <a>. */}
+      <SaveButtons r={r} variant="overlay" />
     </li>
   );
 }

@@ -29,6 +29,12 @@ export function rememberPhoto(r: Restaurant): void {
   if (r.photoUrl) photos.set(r.placeId, { photoUrl: r.photoUrl, photoAuthor: r.photoAuthor, savedAt: Date.now() });
 }
 
+// A saved photo for one place, or null.
+export function knownPhoto(placeId: string): Pick<Restaurant, "photoUrl" | "photoAuthor"> | null {
+  const entry = fresh(placeId);
+  return entry ? { photoUrl: entry.photoUrl, photoAuthor: entry.photoAuthor } : null;
+}
+
 export function forgetPhoto(placeId: string): void {
   photos.delete(placeId);
 }

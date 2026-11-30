@@ -50,7 +50,10 @@ export async function getRestaurant(event: APIGatewayProxyEvent): Promise<APIGat
         });
     }
 
-    await attachPhotos([restaurant], 1200);
+    // The website sends havePhoto=1 when it already holds this place's photo from earlier in the visit.
+    if(event.queryStringParameters?.havePhoto !== "1") {
+        await attachPhotos([restaurant], 1200);
+    }
 
     return json(200, {
         restaurant,

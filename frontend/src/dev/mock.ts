@@ -86,6 +86,13 @@ function rank(list: [Restaurant, number][]): Recommendation[] {
   return [...list].sort((a, b) => b[1] - a[1]).map(([restaurant, matchScore], i) => ({ rank: i + 1, matchScore, restaurant: asOldBackend(restaurant) }));
 }
 
+// Saved list for the mock (one favorite, one hidden), kept for the visit.
+let mockSaved: { placeId: string; status: "FAVORITE" | "HIDDEN"; dateSaved: string }[] = [
+  { placeId: "Tavernetta", status: "FAVORITE", dateSaved: "2026-11-28T19:00:00.000Z" },
+  { placeId: "MezcaleriaAlma", status: "FAVORITE", dateSaved: "2026-11-27T19:00:00.000Z" },
+  { placeId: "CharlieBrownsBarGrill", status: "HIDDEN", dateSaved: "2026-11-26T19:00:00.000Z" },
+];
+
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function mockApi(path: string, init: RequestInit = {}): Promise<unknown> {
@@ -126,9 +133,23 @@ export async function mockApi(path: string, init: RequestInit = {}): Promise<unk
     }
     return body;
   }
+  if (path.startsWith("/saved")) {
+    await wait(250);
+    const id = decodeURIComponent(path.split("/")[2] ?? "");
+    if (init.method === "PUT") {
+      const item = { placeId: id, status: JSON.parse(String(init.body)).status, dateSaved: new Date().toISOString() };
+      mockSaved = [item, ...mockSaved.filter((s) => s.placeId !== id)];
+      return item;
+    }
+    if (init.method === "DELETE") {
+      mockSaved = mockSaved.filter((s) => s.placeId !== id);
+      return { placeId: id, removed: true };
+    }
+    return { restaurants: mockSaved };
+  }
   if (path.startsWith("/restaurants/")) {
     await wait(400);
-    const id = decodeURIComponent(path.split("/")[2] ?? "");
+    const id = decodeURIComponent((path.split("/")[2] ?? "").split("?")[0]);
     const found = [...booked, ...walkIn].find(([r]) => r.placeId === id);
     if (!found) throw { mockStatus: 404, code: "RESTAURANT_NOT_FOUND", message: "We couldn't find that restaurant." };
     return { restaurant: found[0] };

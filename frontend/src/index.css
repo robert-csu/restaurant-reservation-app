@@ -1663,6 +1663,324 @@ a.card:hover {
   }
 }
 
+/* ---------- Save & hide ---------- */
+
+/* Card buttons sit over the photo's top-right corner, outside the card link */
+.card-wrap {
+  position: relative;
+}
+
+.card-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(254, 248, 250, 0.16);
+  border-radius: 2px;
+  background: rgba(18, 10, 13, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, opacity 0.12s;
+}
+
+.icon-btn:hover {
+  background: rgba(18, 10, 13, 0.92);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.icon-btn.is-on {
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+.icon-btn.is-hidden {
+  color: var(--cream);
+  border-color: var(--walk);
+  background: rgba(93, 85, 90, 0.85);
+}
+
+/* Neither saved nor hidden: both icons wait until the cursor is over the card
+   (or a keyboard user tabs to them). Saved or hidden: that one icon always shows. */
+.card-actions:not(.is-set) {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.card-wrap:hover .card-actions,
+.card-actions:focus-within {
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so the icons always show there */
+@media (hover: none) {
+  .card-actions:not(.is-set) {
+    opacity: 1;
+  }
+}
+
+/* Details page: Save | Hide switch, built like the Cards/Map toggle: a thin outlined
+   track with a flat block that slides under the active side. Cream for Save (same as
+   the primary button), quiet gray for Hide. Tapping the lit side clears it. */
+.save-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-self: flex-start;
+  width: 15rem;
+  max-width: 100%;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.save-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: 1px;
+  opacity: 0;
+  transition:
+    transform 0.22s ease,
+    opacity 0.15s,
+    background 0.2s;
+}
+
+.save-switch.on-save .save-knob {
+  opacity: 1;
+  background: var(--cream);
+}
+
+.save-switch.on-hide .save-knob {
+  opacity: 1;
+  transform: translateX(100%);
+  background: var(--walk);
+}
+
+.save-switch button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 40px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: none;
+  border: none;
+  border-radius: 1px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.save-switch button:hover {
+  color: var(--text);
+}
+
+.save-switch button:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.save-switch.on-save button:first-of-type {
+  color: var(--wine);
+}
+
+.save-switch.on-hide button:last-of-type {
+  color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-knob {
+    transition: none;
+  }
+}
+
+/* Message with Undo, bottom center */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 0.6rem 0.7rem 1rem;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--raise);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--rose);
+  border-radius: 2px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  animation: toast-in 0.2s ease-out;
+}
+
+.toast-error {
+  border-left-color: var(--error);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+.toast-undo {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 2px;
+  background: none;
+  color: var(--rose);
+  cursor: pointer;
+}
+
+.toast-undo:hover {
+  background: var(--rose-soft);
+}
+
+.toast-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  color: var(--text);
+}
+
+/* ---------- Favorites & hidden page ---------- */
+
+.saved-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 2.5rem 0 1.75rem;
+}
+
+.saved-head h1 {
+  font-size: clamp(34px, 4.2vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0;
+  margin-bottom: -1px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--text-2);
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--rose);
+}
+
+.tabs button span {
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-2);
+  background: var(--raise);
+  border-radius: 2px;
+}
+
+.tabs button[aria-selected="true"] span {
+  color: var(--wine);
+  background: var(--rose);
+}
+
+.saved-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 34rem;
+  padding: 2.5rem 0;
+}
+
+.saved-empty h2 {
+  font-size: 26px;
+}
+
+.saved-empty p {
+  margin: 0 0 0.4rem;
+}
+
+.saved-broken {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 12rem;
+  padding: 1.25rem;
+  color: var(--text-2);
+  border-style: dashed;
+}
+
+.saved-broken p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
 /* ---------- Pop-up ---------- */
 
 .modal-backdrop {
