@@ -24,7 +24,7 @@ export class ApiError extends Error {
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (MOCK) {
     try {
-      return (await mockApi(path)) as T;
+      return (await mockApi(path, init)) as T;
     } catch (e) {
       const m = e as { mockStatus: number; code: string; message: string };
       throw new ApiError(m.mockStatus, m.message, m.code);

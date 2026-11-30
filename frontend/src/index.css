@@ -1178,6 +1178,491 @@ a.card:hover {
   font-size: 34px;
 }
 
+/* ---------- My preferences ---------- */
+/* A numbered, two-column form: section name and note on the left, controls on the right. */
+
+.prefs-page {
+  max-width: 980px;
+  padding-bottom: 0;
+}
+
+.prefs-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prefs-head h1 {
+  font-size: clamp(34px, 4.2vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.prefs-head .muted {
+  max-width: 38rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.prefs-updated {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.prefs-section {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prefs-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.prefs-label h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.prefs-label .muted {
+  margin: 0;
+  font-size: 14px;
+}
+
+.prefs-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose);
+  font-variant-numeric: tabular-nums;
+}
+
+.prefs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+/* Field labels, errors */
+.prefs .field {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.prefs .field > label,
+.prefs .field > legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.prefs input {
+  font: inherit;
+  font-size: 15px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--text);
+  min-width: 0;
+}
+
+.prefs input:focus-visible,
+.prefs button:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.prefs input::placeholder {
+  color: var(--text-3);
+}
+
+.field-bad input {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin: 0.45rem 0 0;
+  font-size: 13px;
+  color: var(--error);
+}
+
+/* Location: input + "use my location" */
+.loc-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.loc-row input {
+  flex: 1;
+}
+
+.loc-gps.is-on {
+  border-color: var(--rose);
+  color: var(--rose);
+  background: var(--rose-soft);
+}
+
+/* Party size stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper button {
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 20px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.stepper button:first-child {
+  border-radius: 2px 0 0 2px;
+}
+
+.stepper button:nth-child(3) {
+  border-radius: 0 2px 2px 0;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--raise);
+}
+
+.stepper button:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.prefs .stepper input {
+  width: 64px;
+  height: 44px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stepper-unit {
+  margin-left: 0.75rem;
+  color: var(--text-2);
+}
+
+/* Budget segments */
+.segments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.segments button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.65rem 0.25rem;
+  font: inherit;
+  background: transparent;
+  color: var(--text-2);
+  border: none;
+  border-left: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.segments button:first-child {
+  border-left: none;
+}
+
+.segments button strong {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.segments button small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.segments button:hover {
+  background: var(--panel);
+}
+
+.segments button[aria-checked="true"] {
+  background: var(--cream);
+}
+
+.segments button[aria-checked="true"] strong,
+.segments button[aria-checked="true"] small {
+  color: var(--wine);
+}
+
+/* Cuisines */
+.taste-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.taste-summary p {
+  margin: 0;
+}
+
+.taste-summary strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.taste-key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.3rem;
+  border-radius: 1px;
+}
+
+.taste-key-like {
+  background: var(--rose);
+}
+
+.taste-key-avoid {
+  border: 1px dashed var(--walk);
+}
+
+.prefs .taste-filter {
+  max-width: 20rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--text-3);
+}
+
+.chip-like {
+  color: var(--wine);
+  background: var(--rose);
+  border-color: var(--rose);
+  font-weight: 600;
+}
+
+.chip-like:hover {
+  color: var(--wine);
+  border-color: var(--cream);
+}
+
+.chip-avoid {
+  color: var(--text-3);
+  border-style: dashed;
+  border-color: var(--walk);
+  text-decoration: line-through;
+  text-decoration-color: var(--walk);
+}
+
+/* Dietary */
+.diet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diet-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.diet-item:hover {
+  border-color: var(--line-strong);
+}
+
+.diet-item.is-on {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.diet-box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.diet-item.is-on .diet-box {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--wine);
+}
+
+.diet-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.diet-text strong {
+  font-weight: 600;
+}
+
+.diet-check {
+  font-size: 12px;
+}
+
+.diet-checked {
+  color: var(--success);
+}
+
+.diet-partly {
+  color: var(--text-2);
+}
+
+.diet-best-effort {
+  color: var(--text-3);
+}
+
+/* Save bar: sticks to the bottom of the window while the form scrolls */
+.savebar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to bottom, rgba(18, 10, 13, 0.85), var(--bg) 30%);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+}
+
+.savebar p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.savebar-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .prefs-section {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+  }
+
+  .segments {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .segments button:nth-child(4) {
+    border-left: none;
+  }
+
+  .segments button:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .diet {
+    grid-template-columns: 1fr;
+  }
+
+  .loc-row {
+    flex-direction: column;
+  }
+
+  .savebar-actions {
+    width: 100%;
+  }
+
+  .savebar-actions .btn {
+    flex: 1;
+  }
+}
+
 /* ---------- Pop-up ---------- */
 
 .modal-backdrop {

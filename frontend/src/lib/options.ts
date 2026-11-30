@@ -61,6 +61,18 @@ export const CUISINES = Object.keys(CUISINE_TYPES);
 // Google type → our cuisine name, for nicer labels ("Tex-Mex" rather than "Tex mex").
 const TYPE_LABELS = new Map(Object.entries(CUISINE_TYPES).map(([label, type]) => [type, label]));
 
+// Dietary restrictions (must match DIETARY_RESTRICTIONS in backend/src/lib/preferences.ts),
+// with how far Google's data can back each one up. Only vegetarian has a true/false field;
+// vegan and halal only show up as specialty restaurant types; the rest are search words.
+export const DIETARY: { value: string; check: "checked" | "partly" | "best-effort" }[] = [
+  { value: "Vegetarian", check: "checked" },
+  { value: "Vegan", check: "partly" },
+  { value: "Halal", check: "partly" },
+  { value: "Gluten-Free", check: "best-effort" },
+  { value: "Kosher", check: "best-effort" },
+  { value: "Dairy-Free", check: "best-effort" },
+];
+
 // Budget is "the most I want to spend", 1–4 (Google's price levels).
 export const BUDGETS = [
   { value: 1, label: "$", hint: "Inexpensive" },

@@ -4,6 +4,7 @@ import { AccountMenu } from "./components/AccountMenu";
 import { Splash } from "./components/Splash";
 import { Discover } from "./pages/Discover";
 import { Placeholder } from "./pages/Placeholder";
+import { PreferencesPage } from "./pages/PreferencesPage";
 import { useHashView } from "./lib/useHashView";
 
 interface Props {
@@ -31,6 +32,8 @@ export function AppShell({ email, onSignOut }: Props) {
 
       {view === "discover" ? (
         <Discover onReady={() => setBooting(false)} onSetUpProfile={() => go("preferences")} />
+      ) : view === "preferences" ? (
+        <PreferencesPage onDone={() => go("discover")} />
       ) : (
         <Placeholder view={view} onBack={() => go("discover")} />
       )}

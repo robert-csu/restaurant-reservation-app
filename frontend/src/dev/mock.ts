@@ -88,7 +88,13 @@ function rank(list: [Restaurant, number][]): Recommendation[] {
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function mockApi(path: string): Promise<unknown> {
+export async function mockApi(path: string, init: RequestInit = {}): Promise<unknown> {
+  if (path.startsWith("/profile") && init.method === "PUT") {
+    await wait(600);
+    // Echo what was sent, like the real API, and keep it for the rest of the visit.
+    Object.assign(profile, JSON.parse(String(init.body)), { lastUpdated: new Date().toISOString() });
+    return profile;
+  }
   if (path.startsWith("/profile")) {
     await wait(300);
     if (MOCK === "noprofile") throw { mockStatus: 404, code: "PROFILE_NOT_FOUND", message: "No profile" };
