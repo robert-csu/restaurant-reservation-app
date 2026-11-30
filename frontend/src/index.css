@@ -1163,7 +1163,7 @@ a.card:hover {
   overflow: hidden;
 }
 
-/* ---------- Simple pages (account menu items) ---------- */
+/* ---------- Simple message page (used by the error screen) ---------- */
 
 .empty {
   display: flex;
@@ -1978,6 +1978,298 @@ a.card:hover {
 @media (prefers-reduced-motion: reduce) {
   .toast {
     animation: none;
+  }
+}
+
+/* ---------- Account settings ---------- */
+
+.account-page {
+  max-width: 980px;
+}
+
+.account-email {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.account-form {
+  max-width: 26rem;
+  gap: 1.1rem;
+}
+
+.account-form .hint {
+  margin: -0.6rem 0 0;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: rgba(241, 148, 149, 0.45);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(241, 148, 149, 0.1);
+  border-color: var(--error);
+}
+
+.danger-section {
+  border-bottom: none;
+}
+
+.danger-section .prefs-num,
+.danger-section h2 {
+  color: var(--error);
+}
+
+.danger-text {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--text-2);
+}
+
+.danger-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 30rem;
+  padding: 1.25rem;
+  border: 1px dashed rgba(241, 148, 149, 0.45);
+  border-radius: 2px;
+}
+
+.danger-confirm label strong {
+  color: var(--text);
+}
+
+.danger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---------- Help & about ---------- */
+
+.help-page {
+  max-width: 980px;
+}
+
+.help-body p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--text-2);
+}
+
+.help-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.help-allergy {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  padding: 1rem 1.15rem;
+  color: var(--rose);
+  background: var(--rose-soft);
+  border: 1px solid rgba(224, 163, 184, 0.35);
+  border-left: 3px solid var(--rose);
+  border-radius: 2px;
+}
+
+.help-allergy svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.help-allergy strong {
+  color: var(--text);
+}
+
+.help-allergy p {
+  margin: 0.2rem 0 0;
+  color: var(--text-2);
+}
+
+.help-table-wrap {
+  overflow-x: auto;
+}
+
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.help-table th,
+.help-table td {
+  padding: 0.7rem 0.9rem 0.7rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.help-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.help-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.help-table td {
+  color: var(--text-2);
+}
+
+.help-table .help-weight {
+  font-weight: 700;
+  color: var(--rose);
+  font-variant-numeric: tabular-nums;
+}
+
+.help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-2);
+}
+
+.help-list li::marker {
+  color: var(--rose);
+}
+
+.help-diet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-diet li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.help-diet p {
+  font-size: 14px;
+}
+
+.help-diet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.help-badge {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 2px;
+}
+
+.help-checked {
+  color: var(--success);
+  border-color: rgba(143, 212, 166, 0.4);
+}
+
+.help-partly {
+  color: var(--text-2);
+  border-color: var(--line-strong);
+}
+
+.help-best-effort {
+  color: var(--text-3);
+  border-color: var(--line);
+  border-style: dashed;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--rose);
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq summary:hover {
+  color: var(--rose);
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.faq details p {
+  padding: 0 0 1rem;
+}
+
+.help-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 2rem 0 0;
+}
+
+.help-foot p {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .help-diet {
+    grid-template-columns: 1fr;
   }
 }
 

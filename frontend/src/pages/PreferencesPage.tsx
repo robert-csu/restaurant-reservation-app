@@ -6,8 +6,8 @@ import { BUDGETS, CUISINES, DIETARY } from "../lib/options";
 import { getBrowserLocation } from "../lib/location";
 
 interface Props {
-  /** Leave the page: after saving, or on Cancel. */
-  onDone: () => void;
+  /** Leave the page. `saved` is true after a successful save. */
+  onDone: (saved?: boolean) => void;
 }
 
 type Taste = "Like" | "Dislike";
@@ -151,7 +151,7 @@ export function PreferencesPage({ onDone }: Props) {
     setSaveError("");
     try {
       await apiFetch<Profile>("/profile", { method: "PUT", body: JSON.stringify(toBody(form)) });
-      onDone();
+      onDone(true);
     } catch (err) {
       if (err instanceof ApiError && err.fields) {
         // Coordinates belong to the location field on screen.
@@ -170,7 +170,7 @@ export function PreferencesPage({ onDone }: Props) {
     return (
       <main className="page prefs-page">
         <p className="error-text">{loadError}</p>
-        <button type="button" className="btn btn-ghost" onClick={onDone}>
+        <button type="button" className="btn btn-ghost" onClick={() => onDone()}>
           Back to restaurants
         </button>
       </main>
@@ -434,7 +434,7 @@ export function PreferencesPage({ onDone }: Props) {
             {saveError || (isNew ? "Not saved yet." : dirty ? "You have unsaved changes." : "Everything's saved.")}
           </p>
           <div className="savebar-actions">
-            <button type="button" className="btn btn-ghost" onClick={onDone} disabled={saving}>
+            <button type="button" className="btn btn-ghost" onClick={() => onDone()} disabled={saving}>
               {isNew ? "Not now" : "Cancel"}
             </button>
             <button type="submit" className="btn btn-primary" disabled={saving || (!dirty && !isNew)}>

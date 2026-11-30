@@ -38,11 +38,17 @@ export default function App() {
     setAuth({ status: "signedOut" });
   }
 
+  // deleteUser already signed the user out, so just go back to the sign-in screen.
+  function handleAccountDeleted() {
+    window.location.hash = "";
+    setAuth({ status: "signedOut" });
+  }
+
   if (auth.status === "loading") return <Splash />;
 
   if (auth.status === "signedOut") {
     return <AuthScreen onSignedIn={() => loadUser().then(setAuth)} />;
   }
 
-  return <AppShell email={auth.email} onSignOut={handleSignOut} />;
+  return <AppShell email={auth.email} onSignOut={handleSignOut} onAccountDeleted={handleAccountDeleted} />;
 }
