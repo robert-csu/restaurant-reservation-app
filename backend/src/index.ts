@@ -1,5 +1,5 @@
 import type {APIGatewayProxyEvent, APIGatewayProxyResult} from "aws-lambda";
-import {json, error} from "./lib/response";
+import {json, error, setRequestOrigin} from "./lib/response";
 import {getProfile, putProfile} from "./routes/profile";
 import {getSaved, putSaved, deleteSaved} from "./routes/saved";
 import {GoogleUnavailableError} from "./lib/google";
@@ -8,6 +8,8 @@ import {deleteAccount} from "./routes/account";
 import {getRecommendations} from "./routes/recommendations"
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
+    // Header names can arrive in any case.
+    setRequestOrigin(event.headers?.origin ?? event.headers?.Origin);
     try{
         const route = `${event.httpMethod} ${event.resource}`;
         switch(route){
